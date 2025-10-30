@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class LottoTest {
@@ -25,5 +26,11 @@ class LottoTest {
     void 로또_번호가_1부터_45사이의_숫자가_아니면_예외가_발생한다() {
         assertThatThrownBy(() -> new Lotto(List.of(0, 2, 3, 4, 5, 55)))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 로또_번호를_오름차순으로_정렬한다() {
+        Lotto lotto = new Lotto(List.of(23, 42, 34, 2, 16, 8));
+        assertThat(lotto.getNumbers()).containsExactly(2, 8, 16, 23, 34, 42);
     }
 }
