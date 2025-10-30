@@ -33,4 +33,10 @@ class LottoTest {
         Lotto lotto = new Lotto(List.of(23, 42, 34, 2, 16, 8));
         assertThat(lotto.getNumbers()).containsExactly(2, 8, 16, 23, 34, 42);
     }
+
+    @Test
+    void 로또_번호_정상_생성() {
+        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(lotto.getNumbers()).containsExactly(1, 2, 3, 4, 5, 6);
+    }
 }
