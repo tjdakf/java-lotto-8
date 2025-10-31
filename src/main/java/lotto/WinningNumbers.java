@@ -20,6 +20,11 @@ public class WinningNumbers {
                 .count();
     }
 
+    public boolean isBonusMatched(Lotto lotto) {
+        return lotto.getNumbers()
+                .contains(bonusNumber);
+    }
+
     private void validateNumbers(List<Integer> numbers) {
         validateSize(numbers);
         validateDuplication(numbers);

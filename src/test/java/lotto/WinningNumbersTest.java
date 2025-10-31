@@ -55,4 +55,20 @@ class WinningNumbersTest {
 
         assertThat(winningNumbers.countMatches(lotto)).isEqualTo(6);
     }
+
+    @Test
+    void 로또_번호가_보너스_번호를_포함하면_true를_반환한다() {
+        WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 7);
+        Lotto lotto = new Lotto(List.of(7, 8, 9, 10, 11, 12));
+
+        assertThat(winningNumbers.isBonusMatched(lotto)).isTrue();
+    }
+
+    @Test
+    void 로또_번호가_보너스_번호를_포함하지_않으면_false를_반환한다() {
+        WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 7);
+        Lotto lotto = new Lotto(List.of(8, 9, 10, 11, 12, 13));
+
+        assertThat(winningNumbers.isBonusMatched(lotto)).isFalse();
+    }
 }
