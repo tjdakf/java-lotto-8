@@ -16,7 +16,17 @@ class RankTest {
     }
 
     @Test
-    void 일치_개수가_5개면_3등을_반환한다() {
+    void 일치_개수가_5개이고_보너스_번호가_불일치하면_3등을_반환한다() {
         assertThat(Rank.of(5, false)).isEqualTo(Rank.THIRD);
+    }
+
+    @Test
+    void 일치_개수가_4개이고_보너스_번호가_불일치하면_4등을_반환한다() {
+        assertThat(Rank.of(4, false)).isEqualTo(Rank.FOURTH);
+    }
+
+    @Test
+    void 일치_개수가_4개이고_보너스_번호가_일치하여도_4등을_반환한다() {
+        assertThat(Rank.of(4, true)).isEqualTo(Rank.FOURTH);
     }
 }
