@@ -14,6 +14,12 @@ public class WinningNumbers {
         this.bonusNumber = bonusNumber;
     }
 
+    public int countMatches(Lotto lotto) {
+        return (int) numbers.stream()
+                .filter(lotto.getNumbers()::contains)
+                .count();
+    }
+
     private void validateNumbers(List<Integer> numbers) {
         validateSize(numbers);
         validateDuplication(numbers);
