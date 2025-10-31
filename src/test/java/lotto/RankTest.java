@@ -34,4 +34,19 @@ class RankTest {
     void 일치_개수가_3개면_5등을_반환한다() {
         assertThat(Rank.of(3, false)).isEqualTo(Rank.FIFTH);
     }
+
+    @Test
+    void 일치_개수가_2개면_낙첨을_반환한다() {
+        assertThat(Rank.of(2, false)).isEqualTo(Rank.NONE);
+    }
+
+    @Test
+    void 일치_개수가_1개면_낙첨을_반환한다() {
+        assertThat(Rank.of(1, true)).isEqualTo(Rank.NONE);
+    }
+
+    @Test
+    void 일치_개수가_0개면_낙첨을_반환한다() {
+        assertThat(Rank.of(0, false)).isEqualTo(Rank.NONE);
+    }
 }
