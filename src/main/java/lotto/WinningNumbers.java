@@ -5,10 +5,13 @@ import java.util.List;
 
 public class WinningNumbers {
     private final List<Integer> numbers;
+    private final int bonusNumber;
 
-    public WinningNumbers(List<Integer> numbers) {
+    public WinningNumbers(List<Integer> numbers, int bonusNumber) {
         validate(numbers);
+        validateValueInRange(bonusNumber);
         this.numbers = numbers;
+        this.bonusNumber = bonusNumber;
     }
 
     private void validate(List<Integer> numbers) {
@@ -31,9 +34,13 @@ public class WinningNumbers {
 
     private void validateNumberScope(List<Integer> numbers) {
         for (Integer number : numbers) {
-            if (number < 1 || number > 45) {
-                throw new IllegalArgumentException("[ERROR] 당첨 번호는 1~45 사이의 숫자만 허용됩니다.");
-            }
+            validateValueInRange(number);
+        }
+    }
+
+    private void validateValueInRange(int number) {
+        if (number < 1 || number > 45) {
+            throw new IllegalArgumentException("[ERROR] 1~45 사이의 숫자만 유효합니다.");
         }
     }
 }

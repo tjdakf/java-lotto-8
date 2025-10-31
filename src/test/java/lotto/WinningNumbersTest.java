@@ -9,25 +9,35 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 class WinningNumbersTest {
     @Test
     void 당첨_번호의_개수가_6개가_아니면_예외가_발생한다() {
-        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5)))
+        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5), 6))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5, 6, 7)))
+        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5, 6, 7), 8))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 당첨_번호가_1부터_45사이의_숫자가_아니면_예외가_발생한다() {
-        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5, 55)))
+        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5, 55), 6))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new WinningNumbers(List.of(0, 1, 2, 3, 4, 5)))
+        assertThatThrownBy(() -> new WinningNumbers(List.of(0, 1, 2, 3, 4, 5), 6))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, -4, 5, 6)))
+        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, -4, 5, 6), 7))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void 당첨_번호에_중복된_숫자가_있으면_예외가_발생한다() {
-        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5, 5)))
+        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5, 5), 6))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 보너스_번호가_1부터_45사이의_숫자가_아니면_예외가_발생한다() {
+        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), -1))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 0))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 46))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 }
