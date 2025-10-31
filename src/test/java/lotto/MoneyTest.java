@@ -33,7 +33,18 @@ class MoneyTest {
     @Test
     void 구입_금액에_해당하는_만큼_로또를_발행한다() {
         Money money = new Money(5000);
-
         assertThat(money.getLottoCount()).isEqualTo(5);
+    }
+
+    @Test
+    void 구입_금액이_200000원을_초과하면_예외가_발생한다() {
+        assertThatThrownBy(() -> new Money(201000))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void 구입_금액이_200000원이면_정상_생성() {
+        Money money = new Money(200000);
+        assertThat(money.getLottoCount()).isEqualTo(200);
     }
 }

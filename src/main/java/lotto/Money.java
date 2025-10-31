@@ -2,10 +2,12 @@ package lotto;
 
 public class Money {
     private static final int LOTTO_TICKET_PRICE = 1000;
+    private static final int MAX_PURCHASE_AMOUNT = 200000;
+
     private final int purchaseAmount;
 
     public Money(int purchaseAmount) {
-        validate(purchaseAmount);
+        validatePurchaseAmount(purchaseAmount);
         this.purchaseAmount = purchaseAmount;
     }
 
@@ -13,9 +15,10 @@ public class Money {
         return purchaseAmount / LOTTO_TICKET_PRICE;
     }
 
-    private void validate(int purchaseAmount) {
+    private void validatePurchaseAmount(int purchaseAmount) {
         validateNonNegative(purchaseAmount);
         validateMinPurchaseAmount(purchaseAmount);
+        validateMaxPurchaseAmount(purchaseAmount);
         validateThousandUnit(purchaseAmount);
     }
 
@@ -28,6 +31,12 @@ public class Money {
     private void validateMinPurchaseAmount(int purchaseAmount) {
         if (purchaseAmount < LOTTO_TICKET_PRICE) {
             throw new IllegalArgumentException("[ERROR] 최소 구입 금액은 1,000원입니다.");
+        }
+    }
+
+    private void validateMaxPurchaseAmount(int purchaseAmount) {
+        if (purchaseAmount > MAX_PURCHASE_AMOUNT) {
+            throw new IllegalArgumentException("[ERROR] 최대 구입 금액은 200,000원입니다.");
         }
     }
 
