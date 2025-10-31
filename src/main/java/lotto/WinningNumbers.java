@@ -8,13 +8,13 @@ public class WinningNumbers {
     private final int bonusNumber;
 
     public WinningNumbers(List<Integer> numbers, int bonusNumber) {
-        validate(numbers);
-        validateValueInRange(bonusNumber);
+        validateNumbers(numbers);
+        validateBonusNumber(numbers, bonusNumber);
         this.numbers = numbers;
         this.bonusNumber = bonusNumber;
     }
 
-    private void validate(List<Integer> numbers) {
+    private void validateNumbers(List<Integer> numbers) {
         validateSize(numbers);
         validateDuplication(numbers);
         validateNumberScope(numbers);
@@ -41,6 +41,17 @@ public class WinningNumbers {
     private void validateValueInRange(int number) {
         if (number < 1 || number > 45) {
             throw new IllegalArgumentException("[ERROR] 1~45 사이의 숫자만 유효합니다.");
+        }
+    }
+
+    private void validateBonusNumber(List<Integer> numbers, int bonusNumber) {
+        validateValueInRange(bonusNumber);
+        validateDuplicationWithNumbers(numbers, bonusNumber);
+    }
+
+    private void validateDuplicationWithNumbers(List<Integer> numbers, int bonusNumber) {
+        if (numbers.contains(bonusNumber)) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 }
