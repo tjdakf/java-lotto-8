@@ -7,6 +7,7 @@ public enum Rank {
         if (matchCount == 5 && isBonusMatched) return SECOND;
         if (matchCount == 5) return THIRD;
         if (matchCount == 4) return FOURTH;
+        if (matchCount == 3) return FIFTH;
         return FIRST;
     }
 }
