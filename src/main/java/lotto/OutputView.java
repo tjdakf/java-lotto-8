@@ -17,6 +17,11 @@ public class OutputView {
 
     public void printStatistics(LottoResult result) {
         System.out.println("\n당첨 통계\n---");
+        printResult(result);
+        printProfitRate(result);
+    }
+
+    private void printResult(LottoResult result) {
         Arrays.stream(Rank.values())
                 .filter(rank -> rank != Rank.NONE)
                 .sorted(Comparator.comparingInt(Rank::getMatchedCount))
@@ -26,5 +31,9 @@ public class OutputView {
                         rank.getPrize(),
                         result.countOf(rank)
                 ));
+    }
+
+    private void printProfitRate(LottoResult result) {
+        System.out.printf("총 수익률은 %,.1f%%입니다.\n", result.calculateProfitRate());
     }
 }
