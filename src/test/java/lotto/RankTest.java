@@ -46,7 +46,7 @@ class RankTest {
     }
 
     @Test
-    void 일치_개수가_0개면_낙첨을_반환한다() {
-        assertThat(Rank.of(0, false)).isEqualTo(Rank.NONE);
+    void 등수에_따른_상금을_반환한다() {
+        assertThat(Rank.FIRST.getPrize()).isEqualTo(2000000000);
     }
 }
