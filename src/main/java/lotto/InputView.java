@@ -8,7 +8,7 @@ import java.util.List;
 public class InputView {
     public int readPurchaseAmount() {
         try {
-            return Integer.parseInt(Console.readLine());
+            return Integer.parseInt(Console.readLine().trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 구입금액은 숫자만 입력할 수 있습니다.");
         }
@@ -18,6 +18,7 @@ public class InputView {
         try {
             return Arrays.stream(Console.readLine()
                     .split(",", -1))
+                    .map(String::trim)
                     .map(Integer::parseInt)
                     .toList();
         } catch (NumberFormatException e) {
@@ -27,7 +28,7 @@ public class InputView {
 
     public int readBonusNumber() {
         try {
-            return Integer.parseInt(Console.readLine());
+            return Integer.parseInt(Console.readLine().trim());
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자만 입력할 수 있습니다.");
         }
