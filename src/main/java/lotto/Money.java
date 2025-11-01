@@ -15,6 +15,10 @@ public class Money {
         return purchaseAmount / LOTTO_TICKET_PRICE;
     }
 
+    public int getPurchaseAmount() {
+        return purchaseAmount;
+    }
+
     private void validatePurchaseAmount(int purchaseAmount) {
         validateNonNegative(purchaseAmount);
         validateMinPurchaseAmount(purchaseAmount);

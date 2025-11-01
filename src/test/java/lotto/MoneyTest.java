@@ -47,4 +47,10 @@ class MoneyTest {
         Money money = new Money(200000);
         assertThat(money.getLottoCount()).isEqualTo(200);
     }
+
+    @Test
+    void 구입_금액을_조회한다() {
+        Money money = new Money(8000);
+        assertThat(money.getPurchaseAmount()).isEqualTo(8000);
+    }
 }
