@@ -13,6 +13,11 @@ public class Lotto {
         return new Lotto(new LottoNumbers(numbers));
     }
 
+    public boolean contains(int number) {
+        return numbers.getNumbers()
+                .contains(number);
+    }
+
     public List<Integer> getNumbers() {
         return numbers.getNumbers();
     }

@@ -12,13 +12,12 @@ public class WinningNumbers {
 
     public int countMatches(Lotto lotto) {
         return (int) numbers.getNumbers().stream()
-                .filter(lotto.getNumbers()::contains)
+                .filter(lotto::contains)
                 .count();
     }
 
     public boolean isBonusMatched(Lotto lotto) {
-        return lotto.getNumbers()
-                .contains(bonus.getNumber());
+        return lotto.contains(bonus.getNumber());
     }
 
     private void validateDuplication(LottoNumbers numbers, BonusNumber bonus) {
