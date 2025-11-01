@@ -36,22 +36,22 @@ public class LottoController {
         }
     }
 
-    private List<Integer> readWinningNumbers() {
+    private LottoNumbers readWinningNumbers() {
         outputView.printWinningNumbersMessage();
         while (true) {
             try {
-                return inputView.readWinningNumbers();
+                return new LottoNumbers(inputView.readWinningNumbers());
             } catch (IllegalArgumentException e) {
                 outputView.printExceptionMessage(e.getMessage());
             }
         }
     }
 
-    private int readBonusNumber() {
+    private BonusNumber readBonusNumber() {
         outputView.printBonusNumberMessage();
         while (true) {
             try {
-                return inputView.readBonusNumber();
+                return new BonusNumber(inputView.readBonusNumber());
             } catch (IllegalArgumentException e) {
                 outputView.printExceptionMessage(e.getMessage());
             }

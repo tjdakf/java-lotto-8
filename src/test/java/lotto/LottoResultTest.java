@@ -17,7 +17,7 @@ class LottoResultTest {
         lottos.add(new Lotto(List.of(1, 2, 3, 4, 5, 7)));
         lottos.add(new Lotto(List.of(1, 2, 3, 4, 5, 8)));
         lottos.add(new Lotto(List.of(1, 2, 3, 7, 8, 9)));
-        WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 7);
+        WinningNumbers winningNumbers = new WinningNumbers(new LottoNumbers(List.of(1, 2, 3, 4, 5, 6)), new BonusNumber(7));
 
         LottoResult result = new LottoResult(lottos, winningNumbers, money);
 
@@ -36,7 +36,7 @@ class LottoResultTest {
         lottos.add(new Lotto(List.of(10, 11, 12, 13, 14, 15)));
         lottos.add(new Lotto(List.of(16, 17, 18, 19, 20, 21)));
         lottos.add(new Lotto(List.of(22, 23, 24, 25, 26, 27)));
-        WinningNumbers winningNumbers = new WinningNumbers(List.of(1, 2, 3, 4, 5, 6), 7);
+        WinningNumbers winningNumbers = new WinningNumbers(new LottoNumbers(List.of(1, 2, 3, 4, 5, 6)), new BonusNumber(7));
         LottoResult result = new LottoResult(lottos, winningNumbers, money);
 
         assertThat(result.calculateProfitRate()).isEqualTo(1100.0);
