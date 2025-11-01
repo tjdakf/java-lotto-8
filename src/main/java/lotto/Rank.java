@@ -27,10 +27,6 @@ public enum Rank {
         return NONE;
     }
 
-    public int getMatchedCount() {
-        return matchedCount;
-    }
-
     public String bonusText() {
         if (isBonusMatched) {
             return ", 보너스 볼 일치";
@@ -38,7 +34,15 @@ public enum Rank {
         return "";
     }
 
+    public int getMatchedCount() {
+        return matchedCount;
+    }
+
     public int getPrize() {
         return prize;
+    }
+
+    public boolean getBonusMatched() {
+        return isBonusMatched;
     }
 }

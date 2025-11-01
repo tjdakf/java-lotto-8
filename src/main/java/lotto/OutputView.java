@@ -13,6 +13,7 @@ public class OutputView {
         for (Lotto lotto : lottos) {
             System.out.println(lotto.getNumbers());
         }
+        System.out.println();
     }
 
     public void printStatistics(LottoResult result) {
@@ -24,7 +25,8 @@ public class OutputView {
     private void printResult(LottoResult result) {
         Arrays.stream(Rank.values())
                 .filter(rank -> rank != Rank.NONE)
-                .sorted(Comparator.comparingInt(Rank::getMatchedCount))
+                .sorted(Comparator.comparingInt(Rank::getMatchedCount)
+                        .thenComparing(Rank::getBonusMatched))
                 .forEach(rank -> System.out.printf("%d개 일치%s (%,d원) - %d개%n",
                         rank.getMatchedCount(),
                         rank.bonusText(),
