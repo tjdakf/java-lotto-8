@@ -15,7 +15,6 @@ public class InputView {
     }
 
     public List<Integer> readWinningNumbers() {
-        System.out.println("당첨 번호를 입력해 주세요.");
         try {
             return Arrays.stream(Console.readLine()
                     .split(",", -1))

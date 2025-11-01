@@ -20,7 +20,7 @@ public class LottoController {
         List<Lotto> lottos = generator.generate(money.getLottoCount());
         outputView.printLottos(lottos);
 
-        WinningNumbers winningNumbers = new WinningNumbers(inputView.readWinningNumbers(), inputView.readBonusNumber());
+        WinningNumbers winningNumbers = new WinningNumbers(readNumbers(), inputView.readBonusNumber());
         LottoResult result = new LottoResult(lottos, winningNumbers, money);
         outputView.printStatistics(result);
     }
@@ -30,6 +30,17 @@ public class LottoController {
         while (true) {
             try {
                 return new Money(inputView.readPurchaseAmount());
+            } catch (IllegalArgumentException e) {
+                outputView.printExceptionMessage(e.getMessage());
+            }
+        }
+    }
+
+    private List<Integer> readNumbers() {
+        outputView.printWinningNumbersMessage();
+        while (true) {
+            try {
+                return inputView.readWinningNumbers();
             } catch (IllegalArgumentException e) {
                 outputView.printExceptionMessage(e.getMessage());
             }
