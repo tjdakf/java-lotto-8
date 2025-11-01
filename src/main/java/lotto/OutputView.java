@@ -5,6 +5,10 @@ import java.util.Comparator;
 import java.util.List;
 
 public class OutputView {
+    public void printPurchaseAmountMessage() {
+        System.out.println("구입금액을 입력해 주세요.");
+    }
+
     public void printLottoCount(int count) {
         System.out.printf("\n%d개를 구매했습니다.\n", count);
     }
@@ -14,6 +18,10 @@ public class OutputView {
             System.out.println(lotto.getNumbers());
         }
         System.out.println();
+    }
+
+    public void printExceptionMessage(String message) {
+        System.out.println(message);
     }
 
     public void printStatistics(LottoResult result) {
