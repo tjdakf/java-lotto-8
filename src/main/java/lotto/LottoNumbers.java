@@ -8,7 +8,9 @@ public class LottoNumbers {
 
     public LottoNumbers(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = numbers.stream()
+                .sorted()
+                .toList();
     }
 
     public List<Integer> getNumbers() {

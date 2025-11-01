@@ -50,7 +50,7 @@ class WinningNumbersTest {
     @Test
     void 로또_번호를_당첨_번호와_비교하여_일치_개수를_반환한다() {
         WinningNumbers winningNumbers = createWinningNumbers(List.of(1, 2, 3, 4, 5, 6), 7);
-        Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
+        Lotto lotto = Lotto.from(List.of(1, 2, 3, 4, 5, 6));
 
         assertThat(winningNumbers.countMatches(lotto)).isEqualTo(6);
     }
@@ -58,7 +58,7 @@ class WinningNumbersTest {
     @Test
     void 로또_번호가_보너스_번호를_포함하면_true를_반환한다() {
         WinningNumbers winningNumbers = createWinningNumbers(List.of(1, 2, 3, 4, 5, 6), 7);
-        Lotto lotto = new Lotto(List.of(7, 8, 9, 10, 11, 12));
+        Lotto lotto = Lotto.from(List.of(7, 8, 9, 10, 11, 12));
 
         assertThat(winningNumbers.isBonusMatched(lotto)).isTrue();
     }
@@ -66,7 +66,7 @@ class WinningNumbersTest {
     @Test
     void 로또_번호가_보너스_번호를_포함하지_않으면_false를_반환한다() {
         WinningNumbers winningNumbers = createWinningNumbers(List.of(1, 2, 3, 4, 5, 6), 7);
-        Lotto lotto = new Lotto(List.of(8, 9, 10, 11, 12, 13));
+        Lotto lotto = Lotto.from(List.of(8, 9, 10, 11, 12, 13));
 
         assertThat(winningNumbers.isBonusMatched(lotto)).isFalse();
     }

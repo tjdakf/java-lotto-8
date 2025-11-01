@@ -16,7 +16,6 @@ public class RandomLottoGenerator implements LottoGenerator {
     }
 
     private Lotto generateLotto() {
-        List<Integer> numbers = pickUniqueNumbersInRange(1, 45, 6);
-        return new Lotto(numbers);
+        return Lotto.from(pickUniqueNumbersInRange(1, 45, 6));
     }
 }
