@@ -42,7 +42,7 @@ public class OutputView {
                 .filter(rank -> rank != Rank.NONE)
                 .sorted(Comparator.comparingInt(Rank::getMatchedCount)
                         .thenComparing(Rank::getBonusMatched))
-                .forEach(rank -> System.out.printf("%d개 일치%s (%,d원) - %d개%n",
+                .forEach(rank -> System.out.printf("%d개 일치%s (%,d원) - %d개\n",
                         rank.getMatchedCount(),
                         rank.bonusText(),
                         rank.getPrize(),
