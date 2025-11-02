@@ -1,4 +1,6 @@
-package lotto;
+package lotto.domain;
+
+import lotto.ExceptionMessage;
 
 public class Money {
     private static final int LOTTO_TICKET_PRICE = 1000;

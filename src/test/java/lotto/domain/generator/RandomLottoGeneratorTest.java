@@ -1,5 +1,6 @@
-package lotto;
+package lotto.domain.generator;
 
+import lotto.domain.Lotto;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

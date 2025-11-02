@@ -1,4 +1,7 @@
-package lotto;
+package lotto.service;
+
+import lotto.domain.*;
+import lotto.domain.generator.LottoGenerator;
 
 import java.util.List;
 

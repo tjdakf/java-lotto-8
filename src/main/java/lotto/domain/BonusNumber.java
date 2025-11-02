@@ -1,4 +1,6 @@
-package lotto;
+package lotto.domain;
+
+import lotto.ExceptionMessage;
 
 public class BonusNumber {
     private static final int MIN_LOTTO_NUMBER = 1;

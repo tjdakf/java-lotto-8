@@ -1,4 +1,6 @@
-package lotto;
+package lotto.domain;
+
+import lotto.ExceptionMessage;
 
 public class WinningNumbers {
     private final LottoNumbers numbers;

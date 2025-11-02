@@ -1,4 +1,6 @@
-package lotto;
+package lotto.domain.generator;
+
+import lotto.domain.Lotto;
 
 import java.util.List;
 import java.util.stream.Stream;
