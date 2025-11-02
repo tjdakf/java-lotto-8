@@ -10,7 +10,7 @@ public class InputView {
         try {
             return Integer.parseInt(Console.readLine().trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 구입금액은 숫자만 입력할 수 있습니다.");
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_PURCHASE_AMOUNT_FORMAT);
         }
     }
 
@@ -22,7 +22,7 @@ public class InputView {
                     .map(Integer::parseInt)
                     .toList();
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자와 구분자(,)로 입력하여야 합니다.");
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_WINNING_NUMBER_FORMAT);
         }
     }
 
@@ -30,7 +30,7 @@ public class InputView {
         try {
             return Integer.parseInt(Console.readLine().trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자만 입력할 수 있습니다.");
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_BONUS_NUMBER_FORMAT);
         }
     }
 }

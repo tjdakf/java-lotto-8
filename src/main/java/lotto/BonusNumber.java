@@ -14,7 +14,7 @@ public class BonusNumber {
 
     private void validate(int number) {
         if (number < 1 || number > 45) {
-            throw new IllegalArgumentException("[ERROR] 보너스 번호는 1~45 사이의 숫자만 유효합니다.");
+            throw new IllegalArgumentException(ExceptionMessage.INVALID_BONUS_NUMBER_RANGE);
         }
     }
 }
