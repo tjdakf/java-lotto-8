@@ -1,6 +1,9 @@
 package lotto;
 
 public class BonusNumber {
+    private static final int MIN_LOTTO_NUMBER = 1;
+    private static final int MAX_LOTTO_NUMBER = 45;
+
     private final int number;
 
     public BonusNumber(int number) {
@@ -13,7 +16,7 @@ public class BonusNumber {
     }
 
     private void validate(int number) {
-        if (number < 1 || number > 45) {
+        if (number < MIN_LOTTO_NUMBER || number > MAX_LOTTO_NUMBER) {
             throw new IllegalArgumentException(ExceptionMessage.INVALID_BONUS_NUMBER_RANGE);
         }
     }
