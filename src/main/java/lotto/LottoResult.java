@@ -1,5 +1,6 @@
 package lotto;
 
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 
@@ -36,10 +37,8 @@ public class LottoResult {
     }
 
     private long calculateTotalPrize() {
-        long totalPrize = 0;
-        for (Rank rank : Rank.values()) {
-            totalPrize += (long) rank.getPrize() * results.get(rank);
-        }
-        return totalPrize;
+        return Arrays.stream(Rank.values())
+                .mapToLong(rank -> (long) rank.getPrize() * results.get(rank))
+                .sum();
     }
 }

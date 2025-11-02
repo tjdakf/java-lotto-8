@@ -17,7 +17,7 @@ public class InputView {
     public List<Integer> readWinningNumbers() {
         try {
             return Arrays.stream(Console.readLine()
-                    .split(",", -1))
+                    .split(",", -1)) // -1: 마지막 쉼표 이후 빈 문자열까지 포함하여 반환
                     .map(String::trim)
                     .map(Integer::parseInt)
                     .toList();
