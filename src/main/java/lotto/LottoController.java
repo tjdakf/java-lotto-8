@@ -68,7 +68,7 @@ public class LottoController {
         return Arrays.stream(Rank.values())
                 .filter(rank -> rank != Rank.NONE)
                 .sorted(Comparator.comparingInt(Rank::getMatchedCount)
-                        .thenComparing(Rank::getBonusMatched))
+                        .thenComparing(Rank::isSecondRank))
                 .toList();
     }
 }

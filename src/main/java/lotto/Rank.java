@@ -1,21 +1,19 @@
 package lotto;
 
 public enum Rank {
-    FIRST(6, 2000000000, false),
-    SECOND(5, 30000000, true),
-    THIRD(5, 1500000, false),
-    FOURTH(4, 50000, false),
-    FIFTH(3, 5000, false),
-    NONE(0, 0, false);
+    FIRST(6, 2000000000),
+    SECOND(5, 30000000),
+    THIRD(5, 1500000),
+    FOURTH(4, 50000),
+    FIFTH(3, 5000),
+    NONE(0, 0);
 
     private final int matchedCount;
     private final int prize;
-    private final boolean isBonusMatched;
 
-    Rank(int matchedCount, int prize, boolean isBonusMatched) {
+    Rank(int matchedCount, int prize) {
         this.matchedCount = matchedCount;
         this.prize = prize;
-        this.isBonusMatched = isBonusMatched;
     }
 
     public static Rank of(int matchCount, boolean isBonusMatched) {
@@ -27,8 +25,12 @@ public enum Rank {
         return NONE;
     }
 
+    public boolean isSecondRank() {
+        return this == SECOND;
+    }
+
     public String bonusText() {
-        if (isBonusMatched) {
+        if (isSecondRank()) {
             return ", 보너스 볼 일치";
         }
         return "";
@@ -40,9 +42,5 @@ public enum Rank {
 
     public int getPrize() {
         return prize;
-    }
-
-    public boolean getBonusMatched() {
-        return isBonusMatched;
     }
 }
