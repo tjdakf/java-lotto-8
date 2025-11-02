@@ -1,5 +1,7 @@
 package lotto;
 
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
 public class LottoController {
@@ -22,7 +24,7 @@ public class LottoController {
 
         WinningNumbers winningNumbers = createWinningNumbers();
         LottoResult result = new LottoResult(lottos, winningNumbers, money);
-        outputView.printStatistics(result);
+        outputView.printStatistics(result, getRanksForDisplay());
     }
 
     private Money readMoney() {
@@ -60,5 +62,13 @@ public class LottoController {
                 outputView.printExceptionMessage(e.getMessage());
             }
         }
+    }
+
+    private List<Rank> getRanksForDisplay() {
+        return Arrays.stream(Rank.values())
+                .filter(rank -> rank != Rank.NONE)
+                .sorted(Comparator.comparingInt(Rank::getMatchedCount)
+                        .thenComparing(Rank::getBonusMatched))
+                .toList();
     }
 }

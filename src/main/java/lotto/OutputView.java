@@ -31,23 +31,21 @@ public class OutputView {
         System.out.println(message);
     }
 
-    public void printStatistics(LottoResult result) {
+    public void printStatistics(LottoResult result, List<Rank> ranks) {
         System.out.println("\n당첨 통계\n---");
-        printResult(result);
+        printResult(result, ranks);
         printProfitRate(result);
     }
 
-    private void printResult(LottoResult result) {
-        Arrays.stream(Rank.values())
-                .filter(rank -> rank != Rank.NONE)
-                .sorted(Comparator.comparingInt(Rank::getMatchedCount)
-                        .thenComparing(Rank::getBonusMatched))
-                .forEach(rank -> System.out.printf("%d개 일치%s (%,d원) - %d개\n",
-                        rank.getMatchedCount(),
-                        rank.bonusText(),
-                        rank.getPrize(),
-                        result.countOf(rank)
-                ));
+    private void printResult(LottoResult result, List<Rank> ranks) {
+        for (Rank rank : ranks) {
+            System.out.printf("%d개 일치%s (%,d원) - %d개\n",
+                    rank.getMatchedCount(),
+                    rank.bonusText(),
+                    rank.getPrize(),
+                    result.countOf(rank)
+            );
+        }
     }
 
     private void printProfitRate(LottoResult result) {
