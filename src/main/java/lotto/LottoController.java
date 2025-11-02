@@ -7,23 +7,23 @@ import java.util.List;
 public class LottoController {
     private final InputView inputView;
     private final OutputView outputView;
-    private final LottoGenerator generator;
+    private final LottoService lottoService;
 
-    public LottoController(InputView inputView, OutputView outputView, LottoGenerator generator) {
+    public LottoController(InputView inputView, OutputView outputView, LottoService lottoService) {
         this.inputView = inputView;
         this.outputView = outputView;
-        this.generator = generator;
+        this.lottoService = lottoService;
     }
 
     public void run() {
         Money money = readMoney();
         outputView.printLottoCount(money.getLottoCount());
 
-        List<Lotto> lottos = generator.generate(money.getLottoCount());
+        List<Lotto> lottos = lottoService.generateLottos(money.getLottoCount());
         outputView.printLottos(lottos);
 
         WinningNumbers winningNumbers = createWinningNumbers();
-        LottoResult result = new LottoResult(lottos, winningNumbers, money);
+        LottoResult result = lottoService.draw(lottos, winningNumbers, money);
         outputView.printStatistics(result, getRanksForDisplay());
     }
 
